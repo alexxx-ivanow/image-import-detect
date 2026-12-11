@@ -30,6 +30,8 @@ $MESS['ABCWWW_IMAGEIMPORT_RESUME'] = 'Продолжить';
 $MESS['ABCWWW_IMAGEIMPORT_RETRY'] = 'Повторить ошибочные строки';
 $MESS['ABCWWW_IMAGEIMPORT_NEW_IMPORT'] = 'Новый импорт';
 $MESS['ABCWWW_IMAGEIMPORT_HISTORY'] = 'История импортов';
+$MESS['ABCWWW_IMAGEIMPORT_SETTINGS_LINK'] = 'Настройки модуля';
+$MESS['ABCWWW_IMAGEIMPORT_SETTINGS_LINK_HINT'] = 'AI-провайдер и прокси, OCR, места записи и качество JPEG:';
 
 // Сообщения, которые использует JavaScript страницы
 $MESS['ABCWWW_IMAGEIMPORT_JS_COUNTER'] = '{done} из {total}';

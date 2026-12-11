@@ -4,6 +4,7 @@ namespace Abcwww\Imageimport\Service;
 use Abcwww\Imageimport\Config\ModuleOptions;
 use Abcwww\Imageimport\Service\Ai\AiProviderFactory;
 use Abcwww\Imageimport\Service\Ai\Http\CurlClient;
+use Abcwww\Imageimport\Service\Ai\Http\ProxyOptions;
 use Abcwww\Imageimport\Service\Image\FileStorage;
 use Abcwww\Imageimport\Service\Image\TempFile;
 use Abcwww\Imageimport\Service\Watermark\Ocr\TesseractDetector;
@@ -200,6 +201,9 @@ final class DiagnosticsService
 		}
 
 		$details = 'провайдер ' . $title . ', модель ' . $config->model;
+		if ($config->proxy instanceof ProxyOptions) {
+			$details .= '; через прокси ' . $config->proxy->type() . ' ' . $config->proxy->address();
+		}
 		if ($code === AiProviderFactory::GIGACHAT) {
 			foreach (self::readCertificates((string)$config->caBundlePath) as $certificate) {
 				$details .= '; сертификат «' . $certificate['name'] . '" действует до ' . date('d.m.Y', (int)$certificate['validTo']);

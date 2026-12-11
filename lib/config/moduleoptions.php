@@ -5,6 +5,7 @@ use Abcwww\Imageimport\Dto\ImageSettings;
 use Abcwww\Imageimport\Dto\ImportOptions;
 use Abcwww\Imageimport\Service\Ai\AiProviderConfig;
 use Abcwww\Imageimport\Service\Ai\AiProviderFactory;
+use Abcwww\Imageimport\Service\Ai\Http\ProxyOptions;
 use Bitrix\Main\Config\Option;
 
 /**
@@ -55,6 +56,13 @@ final class ModuleOptions
 			'ai_enabled' => 'Y',
 			'ai_provider' => AiProviderFactory::GIGACHAT,
 			'ai_timeout' => '60',
+
+			'ai_proxy_enabled' => 'N',
+			'ai_proxy_type' => ProxyOptions::TYPE_HTTP,
+			'ai_proxy_host' => '',
+			'ai_proxy_port' => '',
+			'ai_proxy_user' => '',
+			'ai_proxy_password' => '',
 
 			'gigachat_key' => '',
 			'gigachat_model' => 'GigaChat-2-Max',
@@ -227,6 +235,7 @@ final class ModuleOptions
 	{
 		$c = new AiProviderConfig();
 		$c->timeout = $this->int('ai_timeout', 5, 600);
+		$c->proxy = $this->aiProxy();
 
 		switch ($code) {
 			case AiProviderFactory::OPENAI:
@@ -254,9 +263,26 @@ final class ModuleOptions
 		return $c;
 	}
 
-	/** Путь к сертификату НУЦ: из настройки или из поставки модуля. */
-	public function gigachatCaBundle(): ?string
+	/**
+	 * Прокси для запросов к AI-провайдеру (общий для всех провайдеров).
+	 * Выключен или недозаполнен (нет хоста/порта) — null, запросы идут напрямую.
+	 */
+	public function aiProxy(): ?ProxyOptions
 	{
+		if (!$this->bool('ai_proxy_enabled')) {
+			return null;
+		}
+		return ProxyOptions::fromSettings(
+			$this->str('ai_proxy_type'),
+			$this->str('ai_proxy_host'),
+			$this->str('ai_proxy_port'),
+			$this->str('ai_proxy_user'),
+			$this->str('ai_proxy_password')
+		);
+	}
+
+	/** Путь к сертификату НУЦ: из настройки или из поставки модуля. */
+	public function gigachatCaBundle(): ?string	{
 		$path = $this->str('gigachat_ca_bundle');
 		if ($path === '') {
 			$path = self::bundledCaBundle();

@@ -113,6 +113,7 @@ $checkBox = static function (string $name, bool $checked, string $id = ''): stri
 };
 
 $historyUrl = 'abcwww_imageimport_sessions.php?lang=' . (string)LANGUAGE_ID;
+$settingsUrl = '/bitrix/admin/settings.php?mid=' . urlencode('abcwww.imageimport') . '&lang=' . (string)LANGUAGE_ID;
 ?>
 
 <style><?= AdminPage::styles() ?></style>
@@ -205,6 +206,11 @@ $historyUrl = 'abcwww_imageimport_sessions.php?lang=' . (string)LANGUAGE_ID;
 			<a class="adm-btn" id="abcwii-new" href="<?= AdminPage::escape('abcwww_imageimport.php?lang=' . (string)LANGUAGE_ID) ?>" style="display:none"><?= Loc::getMessage('ABCWWW_IMAGEIMPORT_NEW_IMPORT') ?></a>
 			<a class="adm-btn" href="<?= AdminPage::escape($historyUrl) ?>"><?= Loc::getMessage('ABCWWW_IMAGEIMPORT_HISTORY') ?></a>
 		</div>
+	</div>
+
+	<div class="abcwii-box abcwii-settings-link">
+		<span class="abcwii-hint"><?= Loc::getMessage('ABCWWW_IMAGEIMPORT_SETTINGS_LINK_HINT') ?></span>
+		<a href="<?= AdminPage::escape($settingsUrl) ?>"><?= Loc::getMessage('ABCWWW_IMAGEIMPORT_SETTINGS_LINK') ?></a>
 	</div>
 
 </div>

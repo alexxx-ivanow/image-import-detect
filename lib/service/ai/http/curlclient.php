@@ -3,8 +3,7 @@ namespace Abcwww\Imageimport\Service\Ai\Http;
 
 /** HTTP-транспорт на curl. */
 final class CurlClient implements ClientInterface
-{
-	/** Одновременные запросы и перенаправления не нужны: каждый вызов — ровно один запрос к заданному адресу. */
+{	/** Одновременные запросы и перенаправления не нужны: каждый вызов — ровно один запрос к заданному адресу. */
 	public function request(string $method, string $url, array $options = []): Response
 	{
 		if (!function_exists('curl_init')) {
@@ -43,6 +42,27 @@ final class CurlClient implements ClientInterface
 		];
 		if ($body !== null) {
 			$curlOptions[CURLOPT_POSTFIELDS] = $body;
+		}
+		$proxy = $options['proxy'] ?? null;
+		if ($proxy instanceof ProxyOptions) {
+			$proxyTypes = [
+				ProxyOptions::TYPE_HTTP => CURLPROXY_HTTP,
+				ProxyOptions::TYPE_HTTPS => CURLPROXY_HTTPS,
+				ProxyOptions::TYPE_SOCKS5 => CURLPROXY_SOCKS5,
+			];
+			$curlOptions[CURLOPT_PROXYTYPE] = $proxyTypes[$proxy->type()] ?? CURLPROXY_HTTP;
+			$curlOptions[CURLOPT_PROXY] = $proxy->host();
+			$curlOptions[CURLOPT_PROXYPORT] = $proxy->port();
+			// HTTPS-прокси: проверка его сертификата следует той же политике, что и сервер API
+			$sslPolicy = $options['ssl'] ?? null;
+			if ($proxy->type() === ProxyOptions::TYPE_HTTPS && $sslPolicy instanceof SslOptions) {
+				$curlOptions[CURLOPT_PROXY_SSL_VERIFYPEER] = $sslPolicy->verifyPeer();
+				$curlOptions[CURLOPT_PROXY_SSL_VERIFYHOST] = $sslPolicy->verifyPeer() ? 2 : 0;
+			}
+			if ($proxy->hasAuth()) {
+				$curlOptions[CURLOPT_PROXYAUTH] = CURLAUTH_BASIC;
+				$curlOptions[CURLOPT_PROXYUSERPWD] = $proxy->userPwd();
+			}
 		}
 		$ssl = $options['ssl'] ?? null;
 		if ($ssl instanceof SslOptions && !$ssl->verifyPeer()) {

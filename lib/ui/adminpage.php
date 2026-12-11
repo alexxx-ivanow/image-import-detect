@@ -31,6 +31,7 @@ final class AdminPage
 			'.abcwii-group legend{font-weight:bold;font-size:13px;padding:0 6px;}',
 			'.abcwii-gap{margin-top:36px;}',
 			'.abcwii-hint{font-size:11px;color:#888;}',
+			'.abcwii-settings-link{padding:10px 18px;} .abcwii-settings-link a{font-weight:bold;}',
 			'.abcwii-actions{margin-top:12px;}',
 			'.abcwii-actions .adm-btn,.abcwii-actions .adm-btn-save{margin-right:10px;}',
 			'.abcwii-progress{height:18px;background:#e8e8e8;border-radius:9px;overflow:hidden;display:none;}',

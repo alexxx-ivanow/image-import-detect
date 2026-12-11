@@ -32,6 +32,13 @@ $abcwww_imageimport_default_option = [
 	'ai_provider' => 'gigachat',
 	'ai_timeout' => '60',
 
+	'ai_proxy_enabled' => 'N',
+	'ai_proxy_type' => 'http',
+	'ai_proxy_host' => '',
+	'ai_proxy_port' => '',
+	'ai_proxy_user' => '',
+	'ai_proxy_password' => '',
+
 	'gigachat_key' => '',
 	'gigachat_model' => 'GigaChat-2-Max',
 	'gigachat_scope' => 'GIGACHAT_API_PERS',

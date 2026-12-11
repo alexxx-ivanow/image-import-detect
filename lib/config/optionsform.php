@@ -2,6 +2,7 @@
 namespace Abcwww\Imageimport\Config;
 
 use Abcwww\Imageimport\Service\Ai\AiProviderFactory;
+use Abcwww\Imageimport\Service\Ai\Http\ProxyOptions;
 use Abcwww\Imageimport\Ui\AdminPage;
 use Bitrix\Main\Config\Option;
 use Bitrix\Main\Context;
@@ -18,6 +19,7 @@ final class OptionsForm
 	/** Текстовые настройки. */
 	private const TEXT_FIELDS = [
 		'default_property_code', 'tesseract_path', 'tesseract_langs', 'wm_regex', 'ai_provider',
+		'ai_proxy_type', 'ai_proxy_host', 'ai_proxy_port', 'ai_proxy_user', 'ai_proxy_password',
 		'gigachat_key', 'gigachat_model', 'gigachat_scope', 'gigachat_auth_url', 'gigachat_base_url', 'gigachat_ca_bundle',
 		'openai_key', 'openai_model', 'openai_base_url',
 		'anthropic_key', 'anthropic_model', 'anthropic_base_url',
@@ -41,11 +43,11 @@ final class OptionsForm
 	/** Настройки «да/нет» (Y/N). */
 	private const FLAG_FIELDS = [
 		'default_to_preview', 'default_to_detail', 'default_to_property', 'default_dry_run',
-		'ocr_enabled', 'ocr_deep', 'ai_enabled',
+		'ocr_enabled', 'ocr_deep', 'ai_enabled', 'ai_proxy_enabled',
 	];
 
 	/** Секреты: показываются в поле типа password. */
-	private const SECRET_FIELDS = ['gigachat_key', 'openai_key', 'anthropic_key'];
+	private const SECRET_FIELDS = ['gigachat_key', 'openai_key', 'anthropic_key', 'ai_proxy_password'];
 
 	/**
 	 * Группы, которые не имеет смысла выбирать для доступа:
@@ -182,6 +184,19 @@ final class OptionsForm
 				$this->row('ai_provider', $this->selectField('ai_provider', $providers));
 				$this->row('ai_timeout', $this->numberField('ai_timeout', 5));
 				?>
+				<h4><?= self::escape(Loc::getMessage('ABCWWW_IMAGEIMPORT_PROXY_TITLE')) ?></h4>
+				<?php
+				$this->row('ai_proxy_enabled', $this->flagField('ai_proxy_enabled'));
+				$proxyTypes = [];
+				foreach (ProxyOptions::TYPES as $value => $label) {
+					$proxyTypes[] = ['value' => $value, 'label' => $label];
+				}
+				$this->row('ai_proxy_type', $this->selectField('ai_proxy_type', $proxyTypes));
+				$this->row('ai_proxy_host', $this->textField('ai_proxy_host', 30));
+				$this->row('ai_proxy_port', $this->textField('ai_proxy_port', 6));
+				$this->row('ai_proxy_user', $this->textField('ai_proxy_user', 20));
+				$this->row('ai_proxy_password', $this->textField('ai_proxy_password', 20, 'password'));
+				?>
 				<h4><?= self::escape(Loc::getMessage('ABCWWW_IMAGEIMPORT_PROVIDER_GIGACHAT')) ?></h4>
 				<?php
 				$this->row('gigachat_key', $this->textField('gigachat_key', 50, 'password'));
@@ -294,6 +309,19 @@ final class OptionsForm
 
 		if (!preg_match('~^[a-z0-9_+]+$~i', $values['tesseract_langs'])) {
 			return (string)Loc::getMessage('ABCWWW_IMAGEIMPORT_OPTIONS_ERROR_LANGS');
+		}
+
+		if ($values['ai_proxy_enabled'] === 'Y') {
+			if (trim($values['ai_proxy_host']) === '') {
+				return (string)Loc::getMessage('ABCWWW_IMAGEIMPORT_OPTIONS_ERROR_PROXY_HOST');
+			}
+			$port = (int)$values['ai_proxy_port'];
+			if ($port < 1 || $port > 65535) {
+				return (string)Loc::getMessage('ABCWWW_IMAGEIMPORT_OPTIONS_ERROR_PROXY_PORT');
+			}
+			if (!isset(ProxyOptions::TYPES[$values['ai_proxy_type']])) {
+				return (string)Loc::getMessage('ABCWWW_IMAGEIMPORT_OPTIONS_ERROR_PROXY_TYPE');
+			}
 		}
 		return null;
 	}

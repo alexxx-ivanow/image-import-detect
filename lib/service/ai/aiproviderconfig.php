@@ -1,6 +1,8 @@
 <?php
 namespace Abcwww\Imageimport\Service\Ai;
 
+use Abcwww\Imageimport\Service\Ai\Http\ProxyOptions;
+
 /** Настройки одного AI-провайдера. Собираются из опций модуля (ModuleOptions::aiProviderConfig). */
 final class AiProviderConfig
 {
@@ -14,6 +16,9 @@ final class AiProviderConfig
 	public ?string $caBundlePath = null;
 	/** Аварийное отключение проверки SSL. Включается галкой на странице импорта на один запуск. */
 	public bool $sslInsecure = false;
+
+	/** Прокси для запросов к API (общий для всех провайдеров). null — напрямую. */
+	public ?ProxyOptions $proxy = null;
 
 	/** Провайдерские параметры: у GigaChat — scope и адрес OAuth. @var array<string, mixed> */
 	public array $extra = [];

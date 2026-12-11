@@ -5,6 +5,7 @@ use Abcwww\Imageimport\Dto\WatermarkVerdict;
 use Abcwww\Imageimport\Service\Ai\Http\ClientInterface;
 use Abcwww\Imageimport\Service\Ai\Http\Response;
 use Abcwww\Imageimport\Service\Ai\Http\SslOptions;
+use Abcwww\Imageimport\Service\Ai\Http\ProxyOptions;
 
 /**
  * Общая часть AI-провайдеров: проверка настроек, подготовка картинки, разбор ответа модели.
@@ -76,6 +77,9 @@ abstract class BaseAiProvider implements AiProviderInterface
 	{
 		$options['ssl'] = $this->ssl();
 		$options['timeout'] = $this->config->timeout;
+		if ($this->config->proxy instanceof ProxyOptions) {
+			$options['proxy'] = $this->config->proxy;
+		}
 		return $options;
 	}
 

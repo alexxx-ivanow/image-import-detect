@@ -5,6 +5,9 @@ $MESS['ABCWWW_IMAGEIMPORT_OPTIONS_ERROR_PROVIDER'] = 'Выбран неизве�
 $MESS['ABCWWW_IMAGEIMPORT_OPTIONS_ERROR_REGEX'] = 'Регулярное выражение водяных знаков содержит ошибку:';
 $MESS['ABCWWW_IMAGEIMPORT_OPTIONS_ERROR_STORAGE'] = 'Каталог хранения нужно указать от корня сайта, например /upload/abcwww.imageimport/';
 $MESS['ABCWWW_IMAGEIMPORT_OPTIONS_ERROR_LANGS'] = 'Языки tesseract указываются через «+», например eng+tur+rus';
+$MESS['ABCWWW_IMAGEIMPORT_OPTIONS_ERROR_PROXY_HOST'] = 'Прокси включён, но не указан хост прокси-сервера';
+$MESS['ABCWWW_IMAGEIMPORT_OPTIONS_ERROR_PROXY_PORT'] = 'Порт прокси-сервера — число от 1 до 65535';
+$MESS['ABCWWW_IMAGEIMPORT_OPTIONS_ERROR_PROXY_TYPE'] = 'Выбран неизвестный тип прокси';
 
 $MESS['ABCWWW_IMAGEIMPORT_SECTION_IMPORT'] = 'Импорт по умолчанию';
 $MESS['ABCWWW_IMAGEIMPORT_SECTION_TRIM'] = 'Обрезка полей';
@@ -94,6 +97,21 @@ $MESS['ABCWWW_IMAGEIMPORT_OPT_ANTHROPIC_MODEL'] = 'Модель';
 $MESS['ABCWWW_IMAGEIMPORT_OPT_ANTHROPIC_MODEL_HINT'] = 'Модель с поддержкой изображений.';
 $MESS['ABCWWW_IMAGEIMPORT_OPT_ANTHROPIC_BASE_URL'] = 'Адрес API';
 $MESS['ABCWWW_IMAGEIMPORT_OPT_ANTHROPIC_BASE_URL_HINT'] = 'Для Anthropic — https://api.anthropic.com/v1.';
+
+// Прокси для AI
+$MESS['ABCWWW_IMAGEIMPORT_PROXY_TITLE'] = 'Прокси для запросов к AI (общий для всех провайдеров)';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_ENABLED'] = 'Отправлять запросы к AI через прокси';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_ENABLED_HINT'] = 'Нужен, когда API провайдера недоступен с сервера напрямую. На скачивание картинок с сайтов-источников прокси не влияет.';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_TYPE'] = 'Тип прокси';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_TYPE_HINT'] = 'HTTP — обычный прокси, HTTPS — прокси с TLS-соединением к самому прокси, SOCKS5 — для туннелей вида ssh -D.';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_HOST'] = 'Хост прокси';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_HOST_HINT'] = 'Имя или IP прокси-сервера.';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_PORT'] = 'Порт прокси';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_PORT_HINT'] = 'От 1 до 65535, например 3128 для squid, 1080 для SOCKS5.';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_USER'] = 'Логин прокси (если есть)';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_USER_HINT'] = 'Пусто — подключение без аутентификации. Аутентификация — Basic.';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_PASSWORD'] = 'Пароль прокси (если есть)';
+$MESS['ABCWWW_IMAGEIMPORT_OPT_AI_PROXY_PASSWORD_HINT'] = '';
 
 // Хранение
 $MESS['ABCWWW_IMAGEIMPORT_OPT_STORAGE_DIR'] = 'Каталог хранения файлов';
