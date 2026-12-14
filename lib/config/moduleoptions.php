@@ -3,6 +3,7 @@ namespace Abcwww\Imageimport\Config;
 
 use Abcwww\Imageimport\Dto\ImageSettings;
 use Abcwww\Imageimport\Dto\ImportOptions;
+use Abcwww\Imageimport\Quality\QualityThresholds;
 use Abcwww\Imageimport\Service\Ai\AiProviderConfig;
 use Abcwww\Imageimport\Service\Ai\AiProviderFactory;
 use Abcwww\Imageimport\Service\Ai\Http\ProxyOptions;
@@ -46,6 +47,17 @@ final class ModuleOptions
 			'trim_bg_tol' => '22',
 			'trim_min_margin_pct' => '6',
 			'trim_padding_pct' => '4',
+
+			'quality_sharpness_ok' => '120',
+			'quality_sharpness_fix' => '40',
+			'quality_sharpness_reject' => '12',
+			'quality_noise_ok' => '4',
+			'quality_noise_fix' => '10',
+			'quality_clipped_ok_pct' => '5',
+			'quality_clipped_fix_pct' => '12',
+			'quality_contrast_ok' => '30',
+			'quality_contrast_fix' => '15',
+			'quality_min_width' => '800',
 
 			'ocr_enabled' => 'Y',
 			'tesseract_path' => 'tesseract',
@@ -159,8 +171,33 @@ final class ModuleOptions
 		return $this->int('batch_size', 1, 50);
 	}
 
-	public function storageDir(): string
+	// ---------------------------------------------------------------- качество
+
+	/** Пороги зон качества из настроек. */
+	public function qualityThresholds(): QualityThresholds
 	{
+		$t = new QualityThresholds();
+		$t->sharpnessOk = max(1.0, (float)$this->str('quality_sharpness_ok'));
+		$t->sharpnessFix = max(1.0, (float)$this->str('quality_sharpness_fix'));
+		$t->sharpnessReject = max(1.0, (float)$this->str('quality_sharpness_reject'));
+		$t->noiseOk = max(0.0, (float)$this->str('quality_noise_ok'));
+		$t->noiseFix = max(0.0, (float)$this->str('quality_noise_fix'));
+		// в настройках — проценты, детектор работает с долей
+		$t->clippedOk = max(0.0, min(100.0, (float)$this->str('quality_clipped_ok_pct'))) / 100;
+		$t->clippedFix = max(0.0, min(100.0, (float)$this->str('quality_clipped_fix_pct'))) / 100;
+		$t->contrastOk = max(0.0, (float)$this->str('quality_contrast_ok'));
+		$t->contrastFix = max(0.0, (float)$this->str('quality_contrast_fix'));
+		$t->minWidth = $this->int('quality_min_width', 1, 100000);
+		// защита от перепутанных границ: ok-порог всегда не ниже fix, fix не ниже reject
+		$t->sharpnessFix = min($t->sharpnessFix, $t->sharpnessOk);
+		$t->sharpnessReject = min($t->sharpnessReject, $t->sharpnessFix);
+		$t->noiseFix = max($t->noiseFix, $t->noiseOk);
+		$t->clippedFix = max($t->clippedFix, $t->clippedOk);
+		$t->contrastFix = min($t->contrastFix, $t->contrastOk);
+		return $t;
+	}
+
+	public function storageDir(): string	{
 		$dir = str_replace('\\', '/', $this->str('storage_dir'));
 		if ($dir === '' || strpos($dir, '..') !== false) {
 			$dir = '/upload/abcwww.imageimport/';

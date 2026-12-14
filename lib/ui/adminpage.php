@@ -58,6 +58,14 @@ final class AdminPage
 			'.abcwii-spin{display:none;position:relative;top:2px;margin-right:6px;}',
 			'.abcwii-spinner{display:inline-block;width:14px;height:14px;border:2px solid #bbb;border-top-color:#408a53;border-radius:50%;animation:abcwii-rot .8s linear infinite;}',
 			'@keyframes abcwii-rot{to{transform:rotate(360deg);}}',
+			// заглушка «идёт обработка»: полупрозрачный слой с крупным кружком поверх контейнера (качество, импорт)
+			'.abcwii-loading-host{position:relative;}',
+			'.abcwii-loading-overlay{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(255,255,255,.75);z-index:10;'
+				.'display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;}',
+			'.abcwii-loading-overlay.abcwii-loading-on{display:flex;}',
+			'.abcwii-loading-overlay .abcwii-loading-spinner{display:inline-block;width:32px;height:32px;'
+				.'border:4px solid #bbb;border-top-color:#408a53;border-radius:50%;animation:abcwii-rot .8s linear infinite;}',
+			'.abcwii-loading-overlay .abcwii-loading-text{font-size:13px;color:#555;}',
 			'.abcwii-filter{margin-bottom:12px;font-size:13px;}',
 			'.abcwii-pager{margin:12px 0;font-size:13px;}',
 			'.abcwii-pager a,.abcwii-pager span{margin-right:8px;}',

@@ -15,6 +15,7 @@ $MESS['ABCWWW_IMAGEIMPORT_DRY_RUN'] = 'Dry-run (только проверки, �
 $MESS['ABCWWW_IMAGEIMPORT_AI_CHECK'] = 'AI-проверка watermark';
 $MESS['ABCWWW_IMAGEIMPORT_SSL_INSECURE'] = 'Отключить проверку SSL — только временно, при ошибке сертификата';
 $MESS['ABCWWW_IMAGEIMPORT_SUBMIT'] = 'Загрузить и начать проверку';
+$MESS['ABCWWW_IMAGEIMPORT_LOADING'] = 'Обрабатываю, не закрывайте страницу…';
 $MESS['ABCWWW_IMAGEIMPORT_CLEANUP'] = 'Очистить каталог импорта';
 $MESS['ABCWWW_IMAGEIMPORT_CLEANUP_HINT'] = '— удаляет старые файлы списков и скачанные картинки (файлы текущей работы не трогаются; история в базе сохраняется)';
 $MESS['ABCWWW_IMAGEIMPORT_PROGRESS_CAPTION'] = '2. Обработка';
