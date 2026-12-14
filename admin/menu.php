@@ -49,5 +49,10 @@ return [
 			'url' => 'abcwww_imageimport_sessions.php?lang=' . LANGUAGE_ID,
 			'title' => Loc::getMessage('ABCWWW_IMAGEIMPORT_MENU_SESSIONS_TITLE'),
 		],
+		[
+			'text' => Loc::getMessage('ABCWWW_IMAGEIMPORT_MENU_QUALITY'),
+			'url' => 'abcwww_imageimport_quality.php?lang=' . LANGUAGE_ID,
+			'title' => Loc::getMessage('ABCWWW_IMAGEIMPORT_MENU_QUALITY_TITLE'),
+		],
 	],
 ];

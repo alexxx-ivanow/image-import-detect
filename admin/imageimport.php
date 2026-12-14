@@ -163,7 +163,6 @@ $settingsUrl = '/bitrix/admin/settings.php?mid=' . urlencode('abcwww.imageimport
 			</fieldset>
 
 			<div class="abcwii-actions">
-				<span class="abcwii-spin" id="abcwii-spin"></span>
 				<input type="submit" class="adm-btn-save" id="abcwii-submit" value="<?= Loc::getMessage('ABCWWW_IMAGEIMPORT_SUBMIT') ?>">
 				<input type="button" class="adm-btn" id="abcwii-cleanup" value="<?= Loc::getMessage('ABCWWW_IMAGEIMPORT_CLEANUP') ?>">
 				<span class="abcwii-hint"><?= Loc::getMessage('ABCWWW_IMAGEIMPORT_CLEANUP_HINT') ?></span>
@@ -172,7 +171,7 @@ $settingsUrl = '/bitrix/admin/settings.php?mid=' . urlencode('abcwww.imageimport
 		</form>
 	</div>
 
-	<div class="abcwii-box" id="abcwii-progress-box" style="display:none">
+	<div class="abcwii-box abcwii-loading-host" id="abcwii-progress-box" style="display:none">
 		<div id="abcwii-session-head"></div>
 		<h3><span id="abcwii-progress-caption"><?= Loc::getMessage('ABCWWW_IMAGEIMPORT_PROGRESS_CAPTION') ?></span> — <span id="abcwii-counter"></span></h3>
 		<div class="abcwii-progress"><div id="abcwii-bar"></div></div>
@@ -206,6 +205,10 @@ $settingsUrl = '/bitrix/admin/settings.php?mid=' . urlencode('abcwww.imageimport
 			<a class="adm-btn" id="abcwii-new" href="<?= AdminPage::escape('abcwww_imageimport.php?lang=' . (string)LANGUAGE_ID) ?>" style="display:none"><?= Loc::getMessage('ABCWWW_IMAGEIMPORT_NEW_IMPORT') ?></a>
 			<a class="adm-btn" href="<?= AdminPage::escape($historyUrl) ?>"><?= Loc::getMessage('ABCWWW_IMAGEIMPORT_HISTORY') ?></a>
 		</div>
+		<div id="abcwii-loading" class="abcwii-loading-overlay">
+			<span class="abcwii-loading-spinner"></span>
+			<span class="abcwii-loading-text"><?= Loc::getMessage('ABCWWW_IMAGEIMPORT_LOADING') ?></span>
+		</div>
 	</div>
 
 	<div class="abcwii-box abcwii-settings-link">
@@ -229,7 +232,6 @@ window.ABCWII_CONFIG = <?= Json::encode($jsConfig, JSON_UNESCAPED_UNICODE) ?>;
 	var formBox = document.getElementById('abcwii-form-box');
 	var formNotices = document.getElementById('abcwii-form-notices');
 	var sessionNotices = document.getElementById('abcwii-session-notices');
-	var spin = document.getElementById('abcwii-spin');
 	var progressBox = document.getElementById('abcwii-progress-box');
 	var sessionHead = document.getElementById('abcwii-session-head');
 	var progressCaption = document.getElementById('abcwii-progress-caption');
@@ -287,8 +289,11 @@ window.ABCWII_CONFIG = <?= Json::encode($jsConfig, JSON_UNESCAPED_UNICODE) ?>;
 
 	function setBusy(busy) {
 		processing = busy;
-		spin.innerHTML = busy ? '<span class="abcwii-spinner"></span>' : '';
-		spin.style.display = busy ? 'inline-block' : 'none';
+		// заглушка поверх блока прогресса/результатов — как на странице «Качество изображений»
+		var loading = document.getElementById('abcwii-loading');
+		if (loading) {
+			loading.classList.toggle('abcwii-loading-on', busy);
+		}
 		[submitButton, resumeButton, retryButton, cleanupButton].forEach(function (button) {
 			button.disabled = busy;
 		});

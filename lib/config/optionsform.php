@@ -38,6 +38,16 @@ final class OptionsForm
 		'trim_padding_pct' => [0, 50],
 		'ai_timeout' => [5, 600],
 		'cleanup_protect_minutes' => [0, 1440],
+		'quality_sharpness_ok' => [1, 100000],
+		'quality_sharpness_fix' => [1, 100000],
+		'quality_sharpness_reject' => [1, 100000],
+		'quality_noise_ok' => [0, 255],
+		'quality_noise_fix' => [0, 255],
+		'quality_clipped_ok_pct' => [0, 100],
+		'quality_clipped_fix_pct' => [0, 100],
+		'quality_contrast_ok' => [0, 255],
+		'quality_contrast_fix' => [0, 255],
+		'quality_min_width' => [1, 100000],
 	];
 
 	/** Настройки «да/нет» (Y/N). */
@@ -159,6 +169,22 @@ final class OptionsForm
 				$this->row('trim_bg_tol', $this->numberField('trim_bg_tol', 5));
 				$this->row('trim_min_margin_pct', $this->numberField('trim_min_margin_pct', 5));
 				$this->row('trim_padding_pct', $this->numberField('trim_padding_pct', 5));
+				?>
+			</fieldset>
+
+			<fieldset>
+				<legend><?= self::escape(Loc::getMessage('ABCWWW_IMAGEIMPORT_SECTION_QUALITY')) ?></legend>
+				<?php
+				$this->row('quality_min_width', $this->numberField('quality_min_width', 8));
+				$this->row('quality_sharpness_ok', $this->numberField('quality_sharpness_ok', 8));
+				$this->row('quality_sharpness_fix', $this->numberField('quality_sharpness_fix', 8));
+				$this->row('quality_sharpness_reject', $this->numberField('quality_sharpness_reject', 8));
+				$this->row('quality_noise_ok', $this->numberField('quality_noise_ok', 6));
+				$this->row('quality_noise_fix', $this->numberField('quality_noise_fix', 6));
+				$this->row('quality_clipped_ok_pct', $this->numberField('quality_clipped_ok_pct', 6));
+				$this->row('quality_clipped_fix_pct', $this->numberField('quality_clipped_fix_pct', 6));
+				$this->row('quality_contrast_ok', $this->numberField('quality_contrast_ok', 6));
+				$this->row('quality_contrast_fix', $this->numberField('quality_contrast_fix', 6));
 				?>
 			</fieldset>
 

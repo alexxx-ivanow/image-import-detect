@@ -22,6 +22,17 @@ $abcwww_imageimport_default_option = [
 	'trim_min_margin_pct' => '6',
 	'trim_padding_pct' => '4',
 
+	'quality_sharpness_ok' => '120',
+	'quality_sharpness_fix' => '40',
+	'quality_sharpness_reject' => '12',
+	'quality_noise_ok' => '4',
+	'quality_noise_fix' => '10',
+	'quality_clipped_ok_pct' => '5',
+	'quality_clipped_fix_pct' => '12',
+	'quality_contrast_ok' => '30',
+	'quality_contrast_fix' => '15',
+	'quality_min_width' => '800',
+
 	'ocr_enabled' => 'Y',
 	'tesseract_path' => 'tesseract',
 	'tesseract_langs' => 'eng+tur+rus',
