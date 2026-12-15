@@ -33,6 +33,12 @@ $abcwww_imageimport_default_option = [
 	'quality_contrast_fix' => '15',
 	'quality_min_width' => '800',
 
+	'quality_genapi_key' => '',
+	'quality_genapi_scale' => '2',
+	'quality_genapi_model' => 'RealESRGAN_x4plus',
+	'quality_genapi_face' => 'N',
+	'quality_genapi_timeout' => '120',
+
 	'ocr_enabled' => 'Y',
 	'tesseract_path' => 'tesseract',
 	'tesseract_langs' => 'eng+tur+rus',
