@@ -19,6 +19,7 @@ final class OptionsForm
 	/** Текстовые настройки. */
 	private const TEXT_FIELDS = [
 		'default_property_code', 'tesseract_path', 'tesseract_langs', 'wm_regex', 'ai_provider',
+		'quality_genapi_model',
 		'ai_proxy_type', 'ai_proxy_host', 'ai_proxy_port', 'ai_proxy_user', 'ai_proxy_password',
 		'gigachat_key', 'gigachat_model', 'gigachat_scope', 'gigachat_auth_url', 'gigachat_base_url', 'gigachat_ca_bundle',
 		'openai_key', 'openai_model', 'openai_base_url',
@@ -48,16 +49,18 @@ final class OptionsForm
 		'quality_contrast_ok' => [0, 255],
 		'quality_contrast_fix' => [0, 255],
 		'quality_min_width' => [1, 100000],
+		'quality_genapi_scale' => [2, 4],
+		'quality_genapi_timeout' => [60, 120],
 	];
 
 	/** Настройки «да/нет» (Y/N). */
 	private const FLAG_FIELDS = [
 		'default_to_preview', 'default_to_detail', 'default_to_property', 'default_dry_run',
-		'ocr_enabled', 'ocr_deep', 'ai_enabled', 'ai_proxy_enabled',
+		'ocr_enabled', 'ocr_deep', 'ai_enabled', 'ai_proxy_enabled', 'quality_genapi_face',
 	];
 
 	/** Секреты: показываются в поле типа password. */
-	private const SECRET_FIELDS = ['gigachat_key', 'openai_key', 'anthropic_key', 'ai_proxy_password'];
+	private const SECRET_FIELDS = ['gigachat_key', 'openai_key', 'anthropic_key', 'ai_proxy_password', 'quality_genapi_key'];
 
 	/**
 	 * Группы, которые не имеет смысла выбирать для доступа:
@@ -185,6 +188,14 @@ final class OptionsForm
 				$this->row('quality_clipped_fix_pct', $this->numberField('quality_clipped_fix_pct', 6));
 				$this->row('quality_contrast_ok', $this->numberField('quality_contrast_ok', 6));
 				$this->row('quality_contrast_fix', $this->numberField('quality_contrast_fix', 6));
+				?>
+				<h4><?= self::escape(Loc::getMessage('ABCWWW_IMAGEIMPORT_QUALITY_ENHANCE_TITLE')) ?></h4>
+				<?php
+				$this->row('quality_genapi_key', $this->textField('quality_genapi_key', 50, 'password'));
+				$this->row('quality_genapi_scale', $this->numberField('quality_genapi_scale', 4));
+				$this->row('quality_genapi_model', $this->textField('quality_genapi_model', 30));
+				$this->row('quality_genapi_face', $this->flagField('quality_genapi_face'));
+				$this->row('quality_genapi_timeout', $this->numberField('quality_genapi_timeout', 6));
 				?>
 			</fieldset>
 

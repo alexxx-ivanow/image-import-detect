@@ -30,14 +30,23 @@ final class Detector
 		$path = $this->resolvePath($image);
 		$gd = $this->loadImage($path);
 		try {
-			$metrics = new QualityMetrics();
-			$metrics->width = imagesx($gd);
-			$metrics->height = imagesy($gd);
-			$this->measure($gd, $metrics);
-			return $metrics;
+			return $this->analyzeGd($gd);
 		} finally {
 			imagedestroy($gd);
 		}
+	}
+
+	/**
+	 * Метрики по готовому GD-изображению: контрольный детект кандидатов Processor'а
+	 * без записи на диск. Исходное изображение не изменяется.
+	 */
+	public function analyzeGd(\GdImage $gd): QualityMetrics
+	{
+		$metrics = new QualityMetrics();
+		$metrics->width = imagesx($gd);
+		$metrics->height = imagesy($gd);
+		$this->measure($gd, $metrics);
+		return $metrics;
 	}
 
 	/**

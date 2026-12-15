@@ -45,7 +45,16 @@ class FileStorage
 		$this->ensureDirectory($this->root);
 		$this->ensureDirectory($this->root . '/lists');
 		$this->ensureDirectory($this->root . '/processed');
+		$this->ensureDirectory($this->root . '/quality_originals');
 		$this->ensureDirectory($this->root . '/tmp');
+	}
+
+	/** Каталог оригиналов качества (для отката улучшений). Создаётся при первом обращении. @throws StorageException */
+	public function qualityOriginalsDir(): string
+	{
+		$dir = $this->root . '/quality_originals';
+		$this->ensureDirectory($dir);
+		return $dir;
 	}
 
 	/** Каталог обработанных картинок сессии. Создаётся при первом обращении. @throws StorageException */

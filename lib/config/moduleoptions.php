@@ -3,6 +3,7 @@ namespace Abcwww\Imageimport\Config;
 
 use Abcwww\Imageimport\Dto\ImageSettings;
 use Abcwww\Imageimport\Dto\ImportOptions;
+use Abcwww\Imageimport\Quality\EnhanceParams;
 use Abcwww\Imageimport\Quality\QualityThresholds;
 use Abcwww\Imageimport\Service\Ai\AiProviderConfig;
 use Abcwww\Imageimport\Service\Ai\AiProviderFactory;
@@ -58,6 +59,12 @@ final class ModuleOptions
 			'quality_contrast_ok' => '30',
 			'quality_contrast_fix' => '15',
 			'quality_min_width' => '800',
+
+			'quality_genapi_key' => '',
+			'quality_genapi_scale' => '2',
+			'quality_genapi_model' => 'RealESRGAN_x4plus',
+			'quality_genapi_face' => 'N',
+			'quality_genapi_timeout' => '120',
 
 			'ocr_enabled' => 'Y',
 			'tesseract_path' => 'tesseract',
@@ -195,6 +202,28 @@ final class ModuleOptions
 		$t->clippedFix = max($t->clippedFix, $t->clippedOk);
 		$t->contrastFix = min($t->contrastFix, $t->contrastOk);
 		return $t;
+	}
+
+	/** Параметры улучшения у провайдера (GenAPI). */
+	public function qualityEnhanceParams(): EnhanceParams
+	{
+		$p = new EnhanceParams();
+		$scale = (int)$this->str('quality_genapi_scale');
+		$p->scale = in_array($scale, [2, 4], true) ? $scale : 2;
+		$p->model = $this->str('quality_genapi_model') ?: 'RealESRGAN_x4plus';
+		$p->face = $this->bool('quality_genapi_face');
+		return $p;
+	}
+
+	public function qualityGenApiKey(): string
+	{
+		return $this->str('quality_genapi_key');
+	}
+
+	/** Таймаут запроса к GenAPI, секунд (60–120). */
+	public function qualityGenApiTimeout(): int
+	{
+		return $this->int('quality_genapi_timeout', 60, 120);
 	}
 
 	public function storageDir(): string	{
